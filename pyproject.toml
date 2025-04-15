@@ -1,0 +1,11 @@
+[metadata]
+name = csv-merger
+
+[project]
+name = "csv-merger"
+version = "0.1.0"
+description = "Merge CSVs by header from CLI"
+requires-python = ">=3.8"
+
+[project.scripts]
+csv-merger = "src.csv_merger:main"
