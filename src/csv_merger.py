@@ -2,7 +2,7 @@
 import csv
 import sys
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 
 def merge_by_header(files: List[Path]) -> List[List[str]]:
@@ -21,6 +21,11 @@ def merge_by_header(files: List[Path]) -> List[List[str]]:
                 header = h
                 rows.append(h)
             elif h != header:
+                # allow different column order by normalizing if same set
+                if set(h) == set(header):
+                    index = [h.index(col) for col in header]
+                    rows.extend([ [row[i] if i < len(row) else '' for i in index] for row in reader ])
+                    continue
                 raise ValueError(f"Header mismatch in {f}")
             rows.extend(list(reader))
     return rows
